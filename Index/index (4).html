@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Readi Guide: AI at work, in plain English</title>
+<meta name="description" content="Look up AI terms, write a clearer request, check an answer and know what not to share. Free, no login.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://guide.tryreadi.com/">
+<meta property="og:title" content="Readi Guide: AI at work, in plain English">
+<meta property="og:description" content="Look up AI terms, write a clearer request, check an answer and know what not to share. Free, no login.">
+<meta property="og:image" content="https://guide.tryreadi.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Readi Guide is a pocket phrasebook for using AI at work. Look up AI words in plain language, build a clear request, check an answer before using it, and see what not to share. A phone-friendly app and glossary.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* layout: phrasebook. one column, bottom tab bar, four views */
+:root{--bg:#0c0c0e;--card:#151519;--ink:#f3ecdf;--mute:#a29e95;--line:#2a2a2f;--accent:#d4ff3f;--on:#0c0c0e;--warn:#ff9a88;--d:"Fraunces",Georgia,serif;--b:"Fraunces",Georgia,serif;--m:"JetBrains Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--b)}
+main,header{max-width:620px;margin:0 auto;padding:0 16px}main{padding-bottom:110px}
+h1{font:800 2.6rem/1 var(--d);margin:24px 0 4px;letter-spacing:-.02em}h2{font:600 1.5rem/1.15 var(--d);margin:18px 0 6px}
+h1 em{color:var(--accent);font-weight:400}header h1{font-size:1.9rem;margin:14px 0 0}header p{margin:2px 0}a{color:var(--accent)}.mute,nav button,label{font-family:var(--m);font-size:.82rem}p{margin:6px 0}.mute{color:var(--mute)}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px}
+button[aria-pressed="true"],button.go{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.start a{color:var(--ink);background:var(--card);border:1.5px solid var(--accent);border-radius:12px;padding:10px 14px;text-decoration:none;font-weight:700}label{display:block;font-weight:700;margin:14px 0 4px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:140px;border-color:transparent}
+.term{border-bottom:1.5px solid var(--line);padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.term h3{font:800 1.25rem var(--d);margin:0}.term p{grid-column:1/-1;margin:0}.star{border:0;background:none;font-size:1.4rem;padding:0 6px;color:var(--accent)}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+pre{white-space:pre-wrap;font:inherit;margin:0 0 10px}
+.check{display:flex;gap:10px;font-weight:400;margin:0;padding:11px 0;border-bottom:1px solid var(--line)}.check input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.stop h3{color:var(--warn);margin:0 0 4px;font:800 1.15rem var(--d)}ul{padding-left:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<header><h1><em>Readi</em> Guide</h1><p><strong>AI at work, in plain English.</strong></p><p class="mute">Free for anyone · Built by Patrick Sutton · <a href="https://www.tryreadi.com/">Take the Readi assessment →</a></p></header>
+<main>
+<section id="words">
+<p><strong>Where do you want to start?</strong></p>
+<div class="row start"><a href="#safe">Know what not to share</a><a href="#ask">Write a better request</a><a href="#check">Check an answer</a></div>
+<label for="q">Look up a word</label>
+<input id="q" type="search" placeholder="Try “hallucination” or “made up”">
+<div class="row"><button id="all" aria-pressed="true">All words</button><button id="saved" aria-pressed="false">Saved</button></div>
+<div id="list"></div>
+</section>
+<section id="ask" hidden>
+<h2>Build a good request</h2><p><strong>Your words stay on this screen. Nothing is saved or sent. Don't include private information.</strong></p><p class="mute">Fill in what you can. Replace anything in [brackets], then copy the result into your work-approved AI tool.</p><p class="mute">No AI tool yet? Ask your manager or IT what's approved.</p>
+<div class="row" id="starters"></div>
+<label for="goal">What do you want done?</label><textarea id="goal" rows="2" placeholder="Write an email saying our report will be late"></textarea>
+<label for="who">Who is it for, and what happened?</label><textarea id="who" rows="2" placeholder="A client. The new date is Friday."></textarea>
+<label for="fmt">What should it look like?</label><input id="fmt" placeholder="Under 100 words, calm and direct">
+<label for="lim">Anything to avoid?</label><input id="lim" placeholder="Don't over-apologize">
+<div class="box"><pre id="out"></pre><button class="go" id="copy">Copy request</button> <span id="said" class="mute" role="status"></span></div>
+</section>
+<section id="check" hidden>
+<h2>Before you use the answer</h2><p class="mute">AI can sound sure and still be wrong.</p>
+<div id="checks"></div>
+<div class="box"><strong id="score" role="status"></strong><div class="row"><button id="reset">Start a new check</button></div></div>
+</section>
+<section id="safe" hidden>
+<h2>What not to share</h2><p>Keep these out unless your employer has approved the tool for that kind of information.</p>
+<div class="box stop"><h3>Keep out</h3><ul><li>Passwords, access codes, account numbers</li><li>Government ID numbers</li><li>Personal details about coworkers, applicants or customers</li><li>Health, pay or performance information</li><li>Contracts, financial results, source code, unannounced plans</li></ul></div>
+<div class="box"><p><strong>Swap in placeholders</strong> such as “Employee A” or “Client X”.</p><p><strong>Shared something by mistake?</strong> Tell IT or security right away.</p><p><strong>Urgent message about money or passwords?</strong> Confirm it through a contact you already trust.</p></div>
+<div class="box"><p><strong>Keep a person in charge</strong> of hiring, pay and performance decisions, and of legal, medical, financial and safety calls.</p></div>
+</section>
+</main>
+<nav aria-label="Sections"><button data-v="words">Words</button><button data-v="ask">Write</button><button data-v="check">Check</button><button data-v="safe">Protect</button></nav>
+<script>
+const $=i=>document.getElementById(i);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const T=[
+["Agent","assistant that takes action","AI that carries out steps for you.","It reschedules a meeting and updates the invite."],
+["Algorithm","rules, formula","A set of steps a computer follows.","The order of posts in a feed."],
+["Artificial intelligence (AI)","smart software","Software doing tasks that usually need human judgment.","Sorting email into spam and not spam."],
+["Automation","workflow, auto-pilot","Work that runs on set rules, with or without AI.","A reminder sent every Friday."],
+["Bias","skew, unfair pattern","Results that favor or disadvantage some people.","A screening tool that prefers one school."],
+["Chatbot","virtual assistant","A program you talk to by typing or speaking.","The help window on a benefits site."],
+["Context window","working memory","How much the AI can consider at once.","A very long chat may lose early details."],
+["Deepfake","synthetic media","Fake but realistic audio, image or video.","A call that sounds like your boss."],
+["Generative AI","GenAI","AI that creates text, images, audio or code.","Drafting a job aid from your notes."],
+["Grounding","retrieval, RAG","Having AI answer from specific documents.","Answers drawn from the employee handbook."],
+["Guardrails","safety limits","Rules on what an AI may say or do.","It declines to reveal private records."],
+["Hallucination","made up answer","A confident answer that is false.","A quote nobody ever said."],
+["Human in the loop","human review","A person checks or approves before action.","You approve the email before it sends."],
+["Large language model (LLM)","the model","The engine that predicts and produces language.","What runs underneath most chat assistants."],
+["Machine learning","pattern learning","Software that learns from examples.","Spotting unusual expense claims."],
+["Model","engine, brain","The trained system behind an AI tool.","One app may offer several to pick from."],
+["Multimodal","sees and hears","Works with images or voice as well as text.","Asking about a photo of an error message."],
+["Phishing (AI-assisted)","scam, impersonation","A convincing fake meant to trick you.","A polished email asking you to reset a password."],
+["Prompt","request, instruction","What you type or say to the AI.","“Summarize this in five bullets.”"],
+["Token","word piece","A small chunk of text the AI reads and counts.","A long word may be split into pieces."],
+["Training data","learning material","The examples a model learned from.","Gaps in it can show up in answers."]];
+let fav=load("pa-fav",[]),only=false;
+function words(){const q=$("q").value.trim().toLowerCase();
+const r=T.filter(t=>(!only||fav.includes(t[0]))&&t.join(" ").toLowerCase().includes(q));
+$("list").innerHTML=r.map(t=>{const on=fav.includes(t[0]);return `<div class="term"><h3>${t[0]}</h3><button class="star" data-t="${t[0]}" aria-pressed="false" aria-label="${on?"Remove from saved":"Save"} ${t[0]}">${on?"★":"☆"}</button><p class="mute">Also heard as: ${t[1]}</p><p>${t[2]}</p><p class="mute">Example: ${t[3]}</p></div>`}).join("")||`<p class="box">${only&&!q?"No saved words yet. Tap a star to keep one.":"No match. Try a shorter word."}</p>`}
+$("q").oninput=words;
+$("list").onclick=e=>{const t=e.target.dataset.t;if(!t)return;fav=fav.includes(t)?fav.filter(x=>x!==t):[...fav,t];save("pa-fav",fav);words()};
+for(const [id,v] of [["all",false],["saved",true]])$(id).onclick=()=>{only=v;$("all").setAttribute("aria-pressed",!v);$("saved").setAttribute("aria-pressed",v);words()};
+const F=["goal","who","fmt","lim"];
+const S={"Email":["Write an email about [topic]","[who it's for and what happened]","Under 120 words, friendly and direct",""],"Summarize":["Summarize the text I paste below","[who will read it]","Five bullets, decisions and deadlines first","Don't add anything that isn't in the text"],"Explain":["Explain [topic] in plain words","I'm new to it","A short answer with one example","No jargon"],"Meeting":["Draft an agenda for a meeting about [topic]","[who is attending and how long]","Timed list with an owner for each item",""]};
+$("starters").innerHTML=Object.keys(S).map(k=>`<button data-s="${k}">${k}</button>`).join("");
+$("starters").onclick=e=>{const s=S[e.target.dataset.s];if(s){F.forEach((f,i)=>$(f).value=s[i]);build()}};
+function build(){const L=["Task","Context","Format","Avoid"];const t=F.map((f,i)=>$(f).value.trim()?`${L[i]}: ${$(f).value.trim()}`:"").filter(Boolean);
+$("out").textContent=t.length?t.join("\n")+"\nIf you need more information, ask me first.":"Your request will appear here.";$("copy").disabled=!t.length;$("said").textContent=""}
+try{localStorage.removeItem("pa-draft")}catch(e){}
+F.forEach(f=>{$(f).value="";$(f).autocomplete="off";$(f).oninput=build});
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("out").textContent);$("said").textContent="Copied"}catch(e){$("said").textContent="Couldn't copy. Press and hold the text to copy it."}};
+const C=["I checked names, numbers, dates and quotes against a real source","Links and references exist and say what's claimed","Nothing important is missing or one-sided","It treats people and groups fairly","It sounds like me and I'd stand behind it","I know whether I need to say AI helped"];
+$("checks").innerHTML=C.map((c,i)=>`<label class="check"><input type="checkbox" id="c${i}"><span>${c}</span></label>`).join("");
+function score(){const n=document.querySelectorAll("#checks input:checked").length;$("score").textContent=n===C.length?"All six checked. You still own the final result.":`${n} of ${C.length} checked. Finish before you send it.`}
+$("checks").onchange=score;$("reset").onclick=()=>{document.querySelectorAll("#checks input").forEach(x=>x.checked=false);score()};
+const V=["words","ask","check","safe"];
+function show(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):"words";V.forEach(x=>$(x).hidden=x!==v);document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));scrollTo(0,0)}
+document.querySelector("nav").onclick=e=>{const v=e.target.dataset.v;if(v){location.hash=v}};
+addEventListener("hashchange",show);words();build();score();show();
+</script>
+</body>
+</html>
